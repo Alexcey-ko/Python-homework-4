@@ -1,10 +1,11 @@
-"""1. Задания на функции. Действия над словами в тексте"""
+"""1. Задания на функции. Действия над словами в тексте."""
 
 import random
-import string 
+import string
+
 
 def get_action(action:string):
-    """Получение функции, выполняющей действие в соответствии с названием
+    """Получение функции, выполняющей действие в соответствии с названием.
 
     Args:
         action (string): название действия
@@ -14,56 +15,56 @@ def get_action(action:string):
     """
     match action:
         case 'upper':
-            return lambda str: str.upper()
+            return lambda s: s.upper()
         case 'reverse':
-            return lambda str: str[::-1]
+            return lambda s: s[::-1]
         case 'double':
-            return lambda str: str * 2
+            return lambda s: s * 2
         case 'del_digits':
-            return lambda str: ''.join(filter(lambda c: not c.isdigit(), str))
+            return lambda s: ''.join(filter(lambda c: not c.isdigit(), str))
         case 'del_even':
-            return lambda str: str[1::2]
+            return lambda s: s[1::2]
         case 'replace':
-            return lambda str: ''.join(map(lambda c: 'Python' if c.isdigit() else c, str))
+            return lambda s: ''.join(map(lambda c: 'Python' if c.isdigit() else c, str))
         case _:
-            return lambda str: str
+            return lambda s: s
 
-def apply_action(action:string, str:string) -> string:
-    """Выполнение действия action над строкой str
+def apply_action(action:string, s:string) -> string:
+    """Выполнение действия action над строкой s.
 
     Args:
         action (string): название действия
-        str (string): строка, к которой применяется действие
+        s (string): строка, к которой применяется действие
 
     Returns:
         string: строка - результат выполнения действия
     """
-
-    print(f'Применяем к слову {str} действие {action}')
+    print(f'Применяем к слову {s} действие {action}')
 
     match action:
         case 'upper':
-            str = str.upper()
+            s = s.upper()
         case 'reverse':
-            str = str[::-1]
+            s = s[::-1]
         case 'double':
-            str = str * 2
+            s = s * 2
         case 'del_digits':
-            str = ''.join(filter(lambda c: not c.isdigit(), str))
+            s = ''.join(filter(lambda c: not c.isdigit(), s))
         case 'del_even':
-            str = str[1::2]
+            s = s[1::2]
         case 'replace':
-            str = ''.join(map(lambda c: 'Python' if c.isdigit() else c, str))
+            s = ''.join(('Python' if c.isdigit() else c for c in s))
         case _:
             print('Неизвестное действие.')
 
-    print(f'Результат: {str}')
+    print(f'Результат: {s}')
 
-    return str
+    return s
 
 def split_and_map_words(text:string, n_word:int, actions:tuple ):
-    """Функция принимает набор символов, разбивает его
-    на слова, вставляя (n_word - 1) пробелов случайным образом
+    """Обработка набора символов.
+
+    Функция делит текст на слова, вставляя (n_word - 1) пробелов случайным образом
     и циклично выполняет действия из actions над каждым словом. 
 
     Args:

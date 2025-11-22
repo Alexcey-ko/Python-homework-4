@@ -1,0 +1,19 @@
+[project]
+name = "python-homework-4"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Alexcey-ko",email = "alexceyko2@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ruff (>=0.14.6,<0.15.0)"
+]
+
+[tool.poetry]
+packages = [{include = "python_homework_4", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

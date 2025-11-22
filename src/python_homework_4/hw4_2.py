@@ -1,6 +1,6 @@
-"""2. Реализация принципов ООП с помощью функционального подхода"""
+"""2. Реализация принципов ООП с помощью функционального подхода."""
 
-from func_class import Cat, Dog, CatDog, call_method, call_static_method
+from func_class import Cat, CatDog, Dog, call_method, call_static_method
 
 #Создаем объекты
 cat1 = Cat['create']('Рыжий демон', 1)

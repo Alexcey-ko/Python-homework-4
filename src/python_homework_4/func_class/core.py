@@ -1,23 +1,23 @@
-"""Модуль предоставляет набор функций для создания и работы с функциональными классами"""
+"""Модуль предоставляет набор функций для создания и работы с функциональными классами."""
+
+import contextlib
+
 
 #Поиск атрибута в объекте и в методах класса объекта/родительских классах
-def get(obj, key, err=True):
-    """Поиск ключа в состоянии объекта и в методах класса/родителей класса"""    
+def get(obj, key):
+    """Поиск ключа в состоянии объекта и в методах класса/родителей класса."""    
     #Здесь нужна проверка 'state', 'class', 'methods', т.к. мы будем искать
     #сначала поля в объекте, затем методы в классе объекта, затем методы
     #в родителях класса объекта
 
     #Ищем сначала в атрибутах класса
-    if 'state' in obj:
-        if key in obj['state']:
+    if 'state' in obj and key in obj['state']:
             return obj['state'][key]
     #Затем в методах класса
-    if 'class' in obj:
-        if key in obj['class']['methods']:
+    if 'class' in obj and key in obj['class']['methods']:
             return obj['class']['methods'][key]
     #Затем в методах самого объекта
-    if 'methods' in obj: 
-        if key in obj['methods']:
+    if 'methods' in obj and key in obj['methods']:
             return obj['methods'][key]
     #Если не нашли в самом классе, ищем в родительских классах    
     if 'class' in obj and 'parents' in obj['class'] and obj['class']['parents'] is not None:
@@ -36,19 +36,19 @@ def get(obj, key, err=True):
     raise KeyError(key)
 
 def set_method(cls, key, fn):
-    """Добавление метода в класс"""
+    """Добавление метода в класс."""
     cls['methods'][key] = fn
 
 #Вызов метода объекта по названию. Здесь будет происходить поиск метода в классе
 #и в родительских классах в порядке, как указан при наследовании
 def call_method(obj, name, *args, **kwargs):
-    """Вызов метода класса"""
+    """Вызов метода класса."""
     method = get(obj, name)
     return method(obj, *args, **kwargs)
 
 #Отдельная аналогичная функция для статических атрибутов
 def get_static(cls, key):
-    """Поиск ключа в статических атрибутах/методах класса/родителей класса"""  
+    """Поиск ключа в статических атрибутах/методах класса/родителей класса."""  
     #Здесь проверка 'state' и 'methods' не нужна, т.к. мы будем искать
     #в статике класса, затем в статике классов родителей, т.е.
     #изначально передаем класса и родители тоже являются классами
@@ -69,22 +69,22 @@ def get_static(cls, key):
     raise KeyError(key)
 
 def set_static(cls, key, value):
-    """Добавление статического атрибута в класс"""
+    """Добавление статического атрибута в класс."""
     cls['static']['state'][key] = value
 
 def set_static_method(cls, key, fn):
-    """Добавление статического метода в класс"""
+    """Добавление статического метода в класс."""
     cls['static']['methods'][key] = fn
 
 #Тоже самое только для статических методов
 def call_static_method(cls, name, *args, **kwargs):
-    """Вызов статического метода класса"""
+    """Вызов статического метода класса."""
     method = get_static(cls, name)
     return method(*args, **kwargs)
 
 #Создание класса как 
 def make_class(parents=None):
-    """Создаёт класс с множественным наследованием"""
+    """Создаёт класс с множественным наследованием."""
     if parents is None:
         parents = []
     cls = {
@@ -103,10 +103,8 @@ def make_class(parents=None):
         }
 
         #Вызов метода __init__, если существует
-        try:
+        with contextlib.suppress(KeyError):
             call_method(instance, '__init__', *args, **kwargs)
-        except KeyError:
-            pass
 
         return instance
     
